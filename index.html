@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Ram Navami Greeting</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background-color: #050505;
+            color: #fff;
+        }
+
+        /* Full Screen Background Video */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        #bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.02); 
+        }
+
+        /* Dark Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%); 
+            z-index: -1;
+        }
+
+        /* Grand Start Screen */
+        #start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0000, #4d1a00); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            transition: opacity 1s ease-in-out, visibility 1s;
+        }
+
+        .start-door {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            border: 2px solid #ff9933;
+            box-shadow: 0 0 50px rgba(255, 153, 51, 0.3);
+            animation: popIn 1s ease-out;
+        }
+
+        #start-screen h2 {
+            color: #ffcc00;
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+        }
+
+        #start-screen p {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .start-btn {
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #661a00;
+            background: linear-gradient(to right, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 153, 51, 0.8);
+            transition: all 0.3s ease;
+            animation: glowingBtn 2s infinite alternate;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Main Content Layout */
+        #main-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100%;
+            padding: 20px 15px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        /* Adsterra Spaces */
+        .ad-container {
+            width: 100%;
+            max-width: 320px;
+            min-height: 50px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        /* Sender Name Bar */
+        .sender-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 15px;
+            padding: 15px 30px;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            animation: slideDown 1s ease-out;
+        }
+
+        #sender-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+        .wishes-you {
+            font-size: 1rem;
+            color: #fff;
+            margin-top: 5px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Festival Text */
+        h1.festival-wish {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8rem;
+            color: #ff9933;
+            text-align: center;
+            line-height: 1.1;
+            text-shadow: 0 0 15px #ff9933, 0 0 30px #ff4500;
+            margin-bottom: 20px;
+            animation: zoomIn 1.2s ease-out;
+        }
+
+        /* Main Central Photo */
+        .main-photo-container {
+            width: 100%;
+            max-width: 380px; 
+            margin-bottom: 25px;
+            border-radius: 20px;
+            padding: 5px;
+            background: linear-gradient(45deg, #ffd700, #ff4500, #ffd700);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 25px rgba(255, 153, 51, 0.5);
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        .main-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        /* Share Box */
+        .glass-box {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 153, 51, 0.4);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            margin-bottom: 25px;
+        }
+
+        .glass-box p {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            padding: 16px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            outline: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border: 2px solid #ff9933;
+            box-shadow: 0 0 15px rgba(255, 153, 51, 0.6);
+        }
+
+        /* Generic Share Button */
+        .share-btn {
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(45deg, #ff4500, #ff9933); 
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 69, 0, 0.6);
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes glowingBtn {
+            0% { box-shadow: 0 0 15px rgba(255, 153, 51, 0.5); }
+            100% { box-shadow: 0 0 35px rgba(255, 204, 0, 1); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes floatImage {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            #start-screen h2 { font-size: 2.5rem; }
+            #sender-name { font-size: 1.5rem; }
+            h1.festival-wish { font-size: 3.2rem; }
+            .main-photo-container { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <div class="start-door">
+            <h2>Jay Shri Ram 🏹</h2>
+            <p>Tap to open your greeting</p>
+            <button class="start-btn" onclick="startExperience()">OPEN NOW</button>
+        </div>
+    </div>
+
+    <div class="video-container">
+        <video id="bg-video" loop muted playsinline>
+            <source src="TOMAR_VIDEO_LINK_EKHANE_BOSHAO.mp4" type="video/mp4">
+        </video>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <audio id="bg-music" loop>
+        <source src="TOMAR_MUSIC_LINK_EKHANE_BOSHAO.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content">
+        
+        <div class="ad-container" id="ad-top">
+            <!-- Adsterra Code Here -->
+        </div>
+
+        <div class="sender-box">
+            <div id="sender-name">Someone Special</div>
+            <div class="wishes-you">wishes you a very</div>
+        </div>
+
+        <h1 class="festival-wish">Happy<br>Ram Navami</h1>
+
+        <div class="main-photo-container">
+            <img src="https://i.ibb.co/Gfnr8QL0/c8f55107-7896-4538-8e95-ebf6377f7c21.jpg" alt="Ram Navami Special Photo" class="main-photo">
+        </div>
+
+        <div class="ad-container" id="ad-middle">
+            <!-- Adsterra Code Here -->
+        </div>
+
+        <div class="glass-box">
+            <p>Enter your name to wish your friends!</p>
+            <div class="input-group">
+                <!-- Eta always faka (empty) thakbe user er jonyo -->
+                <input type="text" id="name-input" placeholder="Enter Your Name..." autocomplete="off">
+                
+                <button class="share-btn" onclick="shareGreeting()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.499 2.499 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5zm-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+                    </svg>
+                    Share With Friends
+                </button>
+            </div>
+        </div>
+
+        <div class="ad-container" id="ad-bottom">
+            <!-- Adsterra Code Here -->
+        </div>
+
+    </div>
+
+    <script>
+        function startExperience() {
+            let startScreen = document.getElementById('start-screen');
+            startScreen.style.opacity = '0';
+            startScreen.style.visibility = 'hidden';
+            setTimeout(() => { startScreen.style.display = 'none'; }, 1000);
+
+            let mainContent = document.getElementById('main-content');
+            mainContent.style.opacity = '1';
+            mainContent.style.transform = 'translateY(0)';
+
+            document.getElementById('bg-video').play().catch(e => console.log(e));
+            let audio = document.getElementById('bg-music');
+            audio.volume = 0.8;
+            audio.play().catch(e => console.log(e));
+
+            setupSenderName();
+        }
+
+        // Logic to show sender name BUT keep input empty
+        function setupSenderName() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let nameFromUrl = urlParams.get('name');
+            let senderNameElement = document.getElementById('sender-name');
+            let nameInput = document.getElementById('name-input');
+
+            // BOX ALWAYS EMPTY THAKBE JATE NOTUN USER NIJER NAM LIKHTE PARE
+            nameInput.value = ""; 
+
+            if (nameFromUrl) {
+                // Link e nam thakle upore dekhabe
+                senderNameElement.innerText = decodeURIComponent(nameFromUrl);
+            } else {
+                // Link e nam na thakle default dekhabe
+                senderNameElement.innerText = "Someone Special";
+            }
+        }
+
+        // Native Share Menu (WhatsApp, Telegram, Instagram support)
+        function shareGreeting() {
+            let inputName = document.getElementById('name-input').value.trim();
+            
+            if(inputName === "") {
+                alert("Please enter your name first!");
+                return;
+            }
+            
+            // GitHub pages er direct base URL collect korbe
+            let baseUrl = window.location.href.split('?')[0];
+            let shareUrl = baseUrl + "?name=" + encodeURIComponent(inputName);
+            
+            let shareTitle = 'Happy Ram Navami Greeting';
+            let shareText = `*${inputName}* has sent you a magical Ram Navami surprise! 🏹🚩\n\nTap to open it: \n`;
+            
+            // navigator.share holo Web Share API jeta direct phone er app list khule dey
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    text: shareText,
+                    url: shareUrl
+                }).then(() => {
+                    console.log('Successfully shared');
+                }).catch((error) => {
+                    console.log('Error sharing or user canceled', error);
+                });
+            } else {
+                // Jodi browser e system share support na kore, tahole direct WhatsApp open hobe
+                let whatsappUrl = `whatsapp://send?text=${encodeURIComponent(shareText + shareUrl)}`;
+                window.location.href = whatsappUrl;
+            }
+        }
+    </script>
+</body>
+</html>
